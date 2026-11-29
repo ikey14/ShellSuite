@@ -41,9 +41,9 @@ def _context(spec: WebShellSpec) -> dict[str, str]:
     if spec.mode == "plain":
         auth_block = "$__ss_ok = true;"
     elif spec.mode == "auth":
-        auth_block = auth.guard(spec.vector, auth.secret_hash(spec.secret))
+        auth_block = auth.guard(spec.vector, auth.credential_hash(spec.secret))
     else:  # "encrypted": auth is mandatory, and both directions are encrypted
-        auth_block = auth.guard(spec.vector, auth.secret_hash(spec.secret))
+        auth_block = auth.guard(spec.vector, auth.credential_hash(spec.secret))
         crypto_helpers = crypto.php_helpers()
         decrypt_block = crypto.decrypt_block()
         output_expr = crypto.encrypt_expr()
@@ -70,6 +70,7 @@ def generate(spec: WebShellSpec) -> str:
 
 def write(spec: WebShellSpec, out: Path | None = None) -> Path:
     """Write the webshell to ``out`` (default: ~/.shellsuite/shells/<name>.php)."""
+    # dest = out / f"{spec.name}.php"
     dest = out or (config.shells_dir() / f"{spec.name}.php")
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(generate(spec), encoding="utf-8")

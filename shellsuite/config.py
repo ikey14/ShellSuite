@@ -53,3 +53,15 @@ def sessions_dir() -> Path:
     except OSError:
         pass
     return directory
+
+def analysis_dir() -> Path:
+    """Directory holding per-file analysis results."""
+    directory = data_dir() / "analysis"
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory
+
+def score_dir() -> Path:
+    """Directory holding per-file scores, next to the results."""
+    directory = data_dir() / "score"
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory
